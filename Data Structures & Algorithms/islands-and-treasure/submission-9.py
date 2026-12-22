@@ -1,0 +1,21 @@
+class Solution:
+    def islandsAndTreasure(self, grid: List[List[int]]) -> None:
+        dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+        INF, ROWS, COLS, q = 2147483647, len(grid), len(grid[0]), deque()
+
+        def bfs():
+
+            while q:
+                i, j = q.popleft()
+                for di, dj in dirs:
+                    newI, newJ = i + di, j + dj
+                    if 0 <= newI < ROWS and 0 <= newJ < COLS and grid[newI][newJ] == INF:
+                        grid[newI][newJ] = grid[i][j] + 1
+                        q.append((newI, newJ))
+                
+
+        for i in range(ROWS):
+            for j in range(COLS):
+                if grid[i][j] == 0: q.append((i, j))
+        
+        bfs()
